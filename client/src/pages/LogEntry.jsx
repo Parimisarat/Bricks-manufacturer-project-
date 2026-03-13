@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Calendar, User, IndianRupee, ArrowLeft, Info } from 'lucide-react';
+import { ClipboardList, User, Calendar, IndianRupee, Hash, FileText, ArrowLeft, Loader2, Info } from 'lucide-react';
+import { supabase } from '../supabaseClient';
 
 const LogEntry = () => {
   const navigate = useNavigate();
   const [employees, setEmployees] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     employee_id: '',
     transaction_date: new Date().toISOString().split('T')[0],
@@ -16,11 +19,22 @@ const LogEntry = () => {
   });
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/employees')
-      .then(res => res.json())
-      .then(setEmployees)
-      .catch(err => console.error(err));
+    fetchEmployees();
   }, []);
+
+  const fetchEmployees = async () => {
+    const { data, error } = await supabase
+      .from('employees')
+      .select('id, name')
+      .eq('is_active', true);
+    
+    if (error) {
+      console.error('Error fetching employees:', error);
+    } else {
+      setEmployees(data || []);
+    }
+    setLoading(false);
+  };
 
   const handleEmployeeChange = (e) => {
     const empId = e.target.value;
@@ -32,27 +46,50 @@ const LogEntry = () => {
     });
   };
 
+  const calculateAmount = (bricks, rate) => {
+    if (bricks && rate) {
+      return (parseInt(bricks) / 1000) * parseFloat(rate);
+    }
+    return '';
+  };
+
   useEffect(() => {
-    if (formData.transaction_type === 'WAGE' && formData.bricks_produced && formData.rate) {
-      const calculated = ((formData.bricks_produced / 1000) * formData.rate).toFixed(2);
-      if (formData.amount !== calculated) {
-        setFormData(prev => ({ ...prev, amount: calculated }));
+    if (formData.transaction_type === 'WAGE') {
+      const calculated = calculateAmount(formData.bricks_produced, formData.rate);
+      if (calculated !== '' && parseFloat(formData.amount) !== parseFloat(calculated)) {
+        setFormData(prev => ({ ...prev, amount: calculated.toFixed(2) }));
+      } else if (calculated === '' && formData.amount !== '') {
+        setFormData(prev => ({ ...prev, amount: '' }));
       }
     }
-  }, [formData.bricks_produced, formData.rate, formData.transaction_type]);
+  }, [formData.bricks_produced, formData.rate, formData.transaction_type, formData.amount]);
+
+  const handleTypeChange = (type) => {
+    setFormData(prev => ({
+      ...prev,
+      transaction_type: type,
+      bricks_produced: type === 'WAGE' ? prev.bricks_produced : '',
+      rate: type === 'WAGE' ? prev.rate : '',
+      amount: type === 'WAGE' ? prev.amount : ''
+    }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    try {
-      const res = await fetch('http://localhost:5000/api/transactions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
-      if (res.ok) navigate('/');
-    } catch (err) {
-      console.error(err);
+    setSubmitting(true);
+
+    const { error } = await supabase
+      .from('transactions')
+      .insert([formData]);
+
+    if (error) {
+      console.error('Error logging transaction:', error);
+      alert('Error: ' + error.message);
+    } else {
+      alert('Transaction logged successfully!');
+      navigate('/');
     }
+    setSubmitting(false);
   };
 
   return (

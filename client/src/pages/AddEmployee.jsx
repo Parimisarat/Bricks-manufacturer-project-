@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { UserPlus, Calendar, IndianRupee, Percent, ArrowLeft } from 'lucide-react';
+import { supabase } from '../supabaseClient';
 
 const AddEmployee = () => {
   const navigate = useNavigate();
@@ -14,22 +15,16 @@ const AddEmployee = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    try {
-      const res = await fetch('http://localhost:5000/api/employees', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
-      if (res.ok) {
-        alert('Worker profile created successfully!');
-        navigate('/');
-      } else {
-        const errData = await res.json();
-        alert('Error: ' + (errData.error || 'Failed to create profile'));
-      }
-    } catch (err) {
-      console.error(err);
-      alert('Could not connect to server.');
+    const { data, error } = await supabase
+      .from('employees')
+      .insert([formData]);
+    
+    if (error) {
+      console.error('Error creating worker:', error);
+      alert('Error: ' + error.message);
+    } else {
+      alert('Worker profile created successfully!');
+      navigate('/');
     }
   };
 

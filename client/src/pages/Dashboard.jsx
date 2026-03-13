@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { IndianRupee, Search, Filter, ArrowRight, User, TrendingDown, ClipboardList } from 'lucide-react';
+import { Search, Filter, User, ArrowRight, TrendingDown, ClipboardList, IndianRupee } from 'lucide-react';
+import { supabase } from '../supabaseClient';
 
 const Dashboard = () => {
   const [employees, setEmployees] = useState([]);
@@ -9,14 +10,42 @@ const Dashboard = () => {
   const [statusFilter, setStatusFilter] = useState('ALL');
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/employees')
-      .then(res => res.json())
-      .then(data => {
-        setEmployees(data);
-        setLoading(false);
-      })
-      .catch(err => console.error(err));
+    fetchEmployees();
   }, []);
+
+  const fetchEmployees = async () => {
+    setLoading(true);
+
+    // Fetch employees
+    const { data: empData, error: empError } = await supabase
+      .from('employees')
+      .select('*')
+      .eq('is_active', true);
+
+    if (empError) {
+      console.error('Error fetching employees:', empError);
+      setLoading(false);
+      return;
+    }
+
+    // Fetch all transactions
+    const { data: txData } = await supabase
+      .from('transactions')
+      .select('employee_id, transaction_type, amount');
+
+    // Compute balance for each employee client-side
+    const enriched = (empData || []).map(emp => {
+      const empTx = (txData || []).filter(t => t.employee_id === emp.id);
+      const advances = empTx.filter(t => t.transaction_type === 'ADVANCE').reduce((s, t) => s + parseFloat(t.amount), 0);
+      const credits = empTx.filter(t => t.transaction_type !== 'ADVANCE').reduce((s, t) => s + parseFloat(t.amount), 0);
+      const current_balance = parseFloat(emp.initial_advance) + advances - credits;
+      const total_earned = empTx.filter(t => t.transaction_type === 'WAGE').reduce((s, t) => s + parseFloat(t.amount), 0);
+      return { ...emp, current_balance, total_earned };
+    });
+
+    setEmployees(enriched);
+    setLoading(false);
+  };
 
   const getStatus = (balance) => {
     if (balance > 15000) return 'HIGH_RISK';

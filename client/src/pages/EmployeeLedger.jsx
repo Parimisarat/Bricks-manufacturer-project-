@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, User, DollarSign, ListOrdered } from 'lucide-react';
+import { ArrowLeft, User, DollarSign, ListOrdered, Loader2 } from 'lucide-react';
+import { supabase } from '../supabaseClient';
 
 const EmployeeLedger = () => {
   const { id } = useParams();
@@ -8,17 +9,47 @@ const EmployeeLedger = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/employees/${id}`)
-      .then(res => res.json())
-      .then(data => {
-        setData(data);
-        setLoading(false);
-      })
-      .catch(err => console.error(err));
+    fetchLedgerData();
   }, [id]);
 
-  if (loading) return <div className="p-8">Loading ledger...</div>;
-  if (!data) return <div className="p-8">Employee not found.</div>;
+  const fetchLedgerData = async () => {
+    setLoading(true);
+    
+    // Fetch employee details
+    const { data: employee, error: empError } = await supabase
+      .from('employees')
+      .select('*')
+      .eq('id', id)
+      .single();
+
+    if (empError) {
+      console.error('Error fetching employee:', empError);
+      setLoading(false);
+      return;
+    }
+
+    // Fetch transactions
+    const { data: transactions, error: txError } = await supabase
+      .from('transactions')
+      .select('*')
+      .eq('employee_id', id)
+      .order('transaction_date', { ascending: false });
+
+    if (txError) {
+      console.error('Error fetching transactions:', txError);
+    }
+
+    setData({ employee, transactions: transactions || [] });
+    setLoading(false);
+  };
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <Loader2 className="animate-spin text-primary" size={40} />
+      </div>
+    );
+  }
 
   const { employee, transactions } = data;
 
