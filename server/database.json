@@ -1,0 +1,415 @@
+{
+  "Employees": [
+    {
+      "id": 1,
+      "name": "J Ezhumalai (Mes)",
+      "employee_id": "EMP-001",
+      "join_date": "2026-03-13",
+      "initial_advance": 160000,
+      "default_rate": 120,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "S Ezhumalai",
+      "employee_id": "EMP-002",
+      "join_date": "2026-03-13",
+      "initial_advance": 180000,
+      "default_rate": 120,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "R Ramalingam",
+      "employee_id": "EMP-003",
+      "join_date": "2026-03-13",
+      "initial_advance": 200000,
+      "default_rate": 120,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 4,
+      "name": "N Nagappan",
+      "employee_id": "EMP-004",
+      "join_date": "2026-03-13",
+      "initial_advance": 120000,
+      "default_rate": 120,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 5,
+      "name": "N Viswanathan",
+      "employee_id": "EMP-005",
+      "join_date": "2026-03-13",
+      "initial_advance": 170000,
+      "default_rate": 120,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 6,
+      "name": "K Sakthivel",
+      "employee_id": "EMP-006",
+      "join_date": "2026-03-13",
+      "initial_advance": 160000,
+      "default_rate": 120,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 7,
+      "name": "A Ezhumalai",
+      "employee_id": "EMP-007",
+      "join_date": "2026-03-13",
+      "initial_advance": 185840,
+      "default_rate": 120,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 8,
+      "name": "S Mani",
+      "employee_id": "EMP-008",
+      "join_date": "2026-03-13",
+      "initial_advance": 150064,
+      "default_rate": 130,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 9,
+      "name": "C Ravichandran",
+      "employee_id": "EMP-009",
+      "join_date": "2026-03-13",
+      "initial_advance": 80000,
+      "default_rate": 130,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 10,
+      "name": "A Murugan",
+      "employee_id": "EMP-010",
+      "join_date": "2026-03-13",
+      "initial_advance": 0,
+      "default_rate": 120,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 11,
+      "name": "E Chinnathambi",
+      "employee_id": "EMP-011",
+      "join_date": "2026-03-13",
+      "initial_advance": 0,
+      "default_rate": 120,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 12,
+      "name": "S Kumar",
+      "employee_id": "EMP-012",
+      "join_date": "2026-03-13",
+      "initial_advance": 80000,
+      "default_rate": 130,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 13,
+      "name": "K Murugan",
+      "employee_id": "EMP-013",
+      "join_date": "2026-03-13",
+      "initial_advance": 110000,
+      "default_rate": 100,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 14,
+      "name": "S Kannan",
+      "employee_id": "EMP-014",
+      "join_date": "2026-03-13",
+      "initial_advance": 110000,
+      "default_rate": 100,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 15,
+      "name": "C Nagamani",
+      "employee_id": "EMP-015",
+      "join_date": "2026-03-13",
+      "initial_advance": 132000,
+      "default_rate": 100,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 16,
+      "name": "M Kanniyappan",
+      "employee_id": "EMP-016",
+      "join_date": "2026-03-13",
+      "initial_advance": 160000,
+      "default_rate": 100,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 17,
+      "name": "G Vijayakumar",
+      "employee_id": "EMP-017",
+      "join_date": "2026-03-13",
+      "initial_advance": 100000,
+      "default_rate": 100,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 18,
+      "name": "S Raja",
+      "employee_id": "EMP-018",
+      "join_date": "2026-03-13",
+      "initial_advance": 82500,
+      "default_rate": 100,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 19,
+      "name": "T Perumal",
+      "employee_id": "EMP-019",
+      "join_date": "2026-03-13",
+      "initial_advance": 70000,
+      "default_rate": 100,
+      "is_active": true,
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 20,
+      "name": "rahul ",
+      "employee_id": "emp-001",
+      "join_date": "2026-03-13",
+      "initial_advance": 60000,
+      "default_rate": 120,
+      "is_active": true,
+      "created_at": "2026-03-13T08:26:13.582Z"
+    }
+  ],
+  "Transactions": [
+    {
+      "id": 1,
+      "employee_id": 1,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 120,
+      "amount": 7956,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 2,
+      "employee_id": 2,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 120,
+      "amount": 9012,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 3,
+      "employee_id": 3,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 120,
+      "amount": 12144,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 4,
+      "employee_id": 4,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 120,
+      "amount": 7248,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 5,
+      "employee_id": 5,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 120,
+      "amount": 6372,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 6,
+      "employee_id": 6,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 120,
+      "amount": 9444,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 7,
+      "employee_id": 7,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 120,
+      "amount": 5388,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 8,
+      "employee_id": 8,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 130,
+      "amount": 3328,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 9,
+      "employee_id": 9,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 130,
+      "amount": 7332,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 10,
+      "employee_id": 10,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 120,
+      "amount": 564,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 11,
+      "employee_id": 11,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 120,
+      "amount": 5004,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 12,
+      "employee_id": 12,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 130,
+      "amount": 6331,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 13,
+      "employee_id": 13,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 100,
+      "amount": 8670,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 14,
+      "employee_id": 14,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 100,
+      "amount": 9140,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 15,
+      "employee_id": 15,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 100,
+      "amount": 10230,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 16,
+      "employee_id": 16,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 100,
+      "amount": 10930,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 17,
+      "employee_id": 17,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 100,
+      "amount": 6860,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 18,
+      "employee_id": 18,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 100,
+      "amount": 6890,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    },
+    {
+      "id": 19,
+      "employee_id": 19,
+      "transaction_date": "2026-03-13",
+      "transaction_type": "WAGE",
+      "bricks_produced": 0,
+      "rate": 100,
+      "amount": 4460,
+      "notes": "Cumulative migration from Excel",
+      "created_at": "2026-03-13T12:00:00Z"
+    }
+  ]
+}
